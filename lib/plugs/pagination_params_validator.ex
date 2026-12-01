@@ -20,7 +20,7 @@ defmodule Solicit.Plugs.Validation.PaginationParams do
     limit = Map.get(params, "limit")
 
     if pagination_params_valid?(offset, page) do
-      if is_valid_limit_value?(limit, max_limit) do
+      if valid_limit_value?(limit, max_limit) do
         conn
       else
         struct(conn,
@@ -37,10 +37,10 @@ defmodule Solicit.Plugs.Validation.PaginationParams do
   defp pagination_params_valid?(offset, page),
     do:
       (is_nil(offset) or is_nil(page)) and
-        (is_valid_offset_value?(offset) and is_valid_page_value?(page))
+        (valid_offset_value?(offset) and valid_page_value?(page))
 
-  @spec is_valid_offset_value?(any) :: boolean()
-  defp is_valid_offset_value?(offset_value) when not is_nil(offset_value) do
+  @spec valid_offset_value?(any) :: boolean()
+  defp valid_offset_value?(offset_value) when not is_nil(offset_value) do
     case Integer.parse(offset_value) do
       {parsed_number, ""} ->
         parsed_number > -1
@@ -50,10 +50,10 @@ defmodule Solicit.Plugs.Validation.PaginationParams do
     end
   end
 
-  defp is_valid_offset_value?(_), do: true
+  defp valid_offset_value?(_), do: true
 
-  @spec is_valid_page_value?(any) :: boolean()
-  defp is_valid_page_value?(page_value) when not is_nil(page_value) do
+  @spec valid_page_value?(any) :: boolean()
+  defp valid_page_value?(page_value) when not is_nil(page_value) do
     case Integer.parse(page_value) do
       {parsed_number, ""} ->
         parsed_number > 0
@@ -63,10 +63,10 @@ defmodule Solicit.Plugs.Validation.PaginationParams do
     end
   end
 
-  defp is_valid_page_value?(_), do: true
+  defp valid_page_value?(_), do: true
 
-  @spec is_valid_limit_value?(any(), pos_integer()) :: boolean()
-  defp is_valid_limit_value?(limit, max_limit) when not is_nil(limit) do
+  @spec valid_limit_value?(any(), pos_integer()) :: boolean()
+  defp valid_limit_value?(limit, max_limit) when not is_nil(limit) do
     case Integer.parse(limit) do
       {parsed_number, ""} ->
         parsed_number <= max_limit and parsed_number > -1
@@ -76,7 +76,7 @@ defmodule Solicit.Plugs.Validation.PaginationParams do
     end
   end
 
-  defp is_valid_limit_value?(_, _), do: true
+  defp valid_limit_value?(_, _), do: true
 
   @spec get_max_limit(keyword()) :: number()
   defp get_max_limit(opts),
