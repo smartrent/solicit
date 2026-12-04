@@ -118,7 +118,7 @@ defmodule Solicit.ResponseError do
   defp nested_errors(_, []), do: []
 
   defp nested_errors(key, changes)
-       when is_binary(key) and is_list(changes) and length(changes) > 0 do
+       when is_binary(key) and is_list(changes) and changes != [] do
     length = length(changes)
 
     Enum.flat_map(0..(length - 1), fn index ->

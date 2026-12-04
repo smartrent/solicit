@@ -20,8 +20,8 @@ jobs:
     strategy:
       matrix:
         include:
-          - otp: 25.1
-            elixir: 1.14
+          - otp: "27.3.4.20"
+            elixir: "1.19.5"
 
     steps:
     - uses: actions/checkout@v3
